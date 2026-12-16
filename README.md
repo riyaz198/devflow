@@ -4,20 +4,22 @@ A simplified Jira-style project management platform for software teams, built wi
 
 ## Status
 
-Phase 1 (Authentication) is done. More phases are coming.
+Phases 1 to 4 are done. More phases are coming.
 
-## Features (Phase 1)
+## Features
 
-- Register and login
-- Passwords hashed with BCrypt
-- JWT token security
-- Protected API routes and pages
-- Three roles: Admin, Developer, Tester
+- Register and login with JWT security and BCrypt password hashing
+- Workspaces, projects and team members
+- Roles per workspace: Admin, Developer, Tester
+- Task management with priority, due date and assignee
+- Kanban board with drag and drop (To Do, In Progress, Done)
+- Role rules: only admins create tasks, and only an admin or the assigned person can move a task
+- Manager dashboard with task counts, overdue tasks, a status chart and a workload chart per person
 
 ## Tech Stack
 
-- **Frontend:** React, TypeScript, Tailwind CSS, Axios
-- **Backend:** Java, Spring Boot, Spring Security, JWT
+- **Frontend:** React, TypeScript, Tailwind CSS, Axios, React Router, Recharts
+- **Backend:** Java, Spring Boot, Spring Security, Spring Data JPA, JWT
 - **Database:** PostgreSQL
 
 ## Run it locally
@@ -52,9 +54,9 @@ npm run dev
 ## Roadmap
 
 - [x] Phase 1: Authentication
-- [ ] Phase 2: Workspaces, projects, team members and roles
-- [ ] Phase 3: Tasks and Kanban board
-- [ ] Phase 4: Dashboard with charts
+- [x] Phase 2: Workspaces, projects, team members and roles
+- [x] Phase 3: Tasks and Kanban board
+- [x] Phase 4: Dashboard with charts
 - [ ] Phase 5: Bugs, sprints, comments, activity history
 - [ ] Phase 6: Notifications and live updates
 - [ ] Phase 7: Reports and GitHub integration
