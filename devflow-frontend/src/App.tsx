@@ -1,8 +1,9 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import type { ReactNode } from 'react'
 import Login from './pages/Login'
-import Dashboard from './pages/Dashboard'
 import Register from './pages/Register'
+import Dashboard from './pages/Dashboard'
+import WorkspacePage from './pages/WorkspacePage'
 
 function ProtectedRoute({ children }: { children: ReactNode }) {
   const token = localStorage.getItem('token')
@@ -21,6 +22,14 @@ function App() {
           element={
             <ProtectedRoute>
               <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/workspaces/:id"
+          element={
+            <ProtectedRoute>
+              <WorkspacePage />
             </ProtectedRoute>
           }
         />

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import api from '../api'
 
 type Workspace = {
@@ -95,13 +95,17 @@ export default function Dashboard() {
       ) : (
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {workspaces.map((w) => (
-            <div key={w.id} className="rounded-xl bg-slate-800 p-4">
+            <Link
+              to={`/workspaces/${w.id}`}
+              key={w.id}
+              className="block rounded-xl bg-slate-800 p-4 hover:bg-slate-700"
+            >
               <h3 className="font-semibold">{w.name}</h3>
               <p className="mt-1 text-sm text-slate-400">{w.description || 'No description'}</p>
               <span className="mt-3 inline-block rounded bg-indigo-500/20 px-2 py-1 text-xs text-indigo-300">
                 {w.myRole}
               </span>
-            </div>
+            </Link>
           ))}
         </div>
       )}
