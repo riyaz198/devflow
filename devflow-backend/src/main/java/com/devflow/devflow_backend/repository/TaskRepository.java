@@ -8,4 +8,6 @@ import java.util.List;
 public interface TaskRepository extends JpaRepository<Task, Long> {
 
     List<Task> findByProjectIdOrderByIdDesc(Long projectId);
+
+    List<Task> findByProjectWorkspaceId(Long workspaceId);
 }

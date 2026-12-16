@@ -5,6 +5,7 @@ import Register from './pages/Register'
 import Dashboard from './pages/Dashboard'
 import WorkspacePage from './pages/WorkspacePage'
 import ProjectBoard from './pages/ProjectBoard'
+import WorkspaceDashboard from './pages/WorkspaceDashboard'
 
 function ProtectedRoute({ children }: { children: ReactNode }) {
   const token = localStorage.getItem('token')
@@ -31,6 +32,14 @@ function App() {
           element={
             <ProtectedRoute>
               <WorkspacePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/workspaces/:id/dashboard"
+          element={
+            <ProtectedRoute>
+              <WorkspaceDashboard />
             </ProtectedRoute>
           }
         />

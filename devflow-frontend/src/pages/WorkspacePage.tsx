@@ -112,6 +112,13 @@ export default function WorkspacePage() {
         </span>
       )}
 
+      <Link
+        to={`/workspaces/${id}/dashboard`}
+        className="ml-3 inline-block rounded bg-indigo-600 px-3 py-1 text-sm font-semibold hover:bg-indigo-500"
+      >
+        Team dashboard
+      </Link>
+
       {error && (
         <p className="mt-4 max-w-md rounded bg-red-500/20 p-2 text-sm text-red-300">{error}</p>
       )}
