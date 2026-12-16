@@ -147,10 +147,14 @@ export default function WorkspacePage() {
           ) : (
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {projects.map((p) => (
-                <div key={p.id} className="rounded-xl bg-slate-800 p-4">
+                <Link
+                  to={`/workspaces/${id}/projects/${p.id}`}
+                  key={p.id}
+                  className="block rounded-xl bg-slate-800 p-4 hover:bg-slate-700"
+                >
                   <h3 className="font-semibold">{p.name}</h3>
                   <p className="mt-1 text-sm text-slate-400">{p.description || 'No description'}</p>
-                </div>
+                </Link>
               ))}
             </div>
           )}
